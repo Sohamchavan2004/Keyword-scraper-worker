@@ -1,5 +1,5 @@
 {
-  "api_base_url": "https://site94026-zzzti4.scloudsite101.com/keyword-ranking-tool/public/api/v1",
+  "server_a_base_url": "https://site94026-zzzti4.scloudsite101.com/keyword-ranking-tool/public/api/v1",
   "api_token": "CHANGE_ME_SECRET_TOKEN",
   "worker_id": "",
   "process_type": "current",
