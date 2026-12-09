@@ -1,0 +1,15 @@
+{
+  "api_base_url": "https://site94026-zzzti4.scloudsite101.com/keyword-ranking-tool/public/api/v1",
+  "api_token": "CHANGE_ME_SECRET_TOKEN",
+  "worker_id": "",
+  "process_type": "current",
+  "cache_dir": "./.code_cache",
+  "queue_file": "./pending_submissions.jsonl",
+  "max_pages": 10,
+  "match_type": "auto",
+  "headless": false,
+  "use_serp_cache": true,
+  "stale_claim_minutes": 15,
+  "request_timeout_sec": 20,
+  "max_retries": 3
+}

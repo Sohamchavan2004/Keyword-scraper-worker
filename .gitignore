@@ -1,0 +1,21 @@
+# Secrets & runtime configs (NEVER commit)
+worker_client/config.json
+central_server/config/config.php
+
+# Local caches & queues
+worker_client/.code_cache/
+worker_client/pending_submissions.jsonl
+keyword_ranking_service/_cache/
+keyword_ranking_service_serpbear/_cache/
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+
+# OS files
+.DS_Store
+Thumbs.db
