@@ -145,6 +145,21 @@ def ensure_dependencies(package_dir: Path, force: bool = False) -> None:
             pass
 
     print(f"[Deps] Installing dependencies from {req_file}...", flush=True)
-    subprocess.check_call([sys.executable, "-m", "pip", "install", "-r", str(req_file)])
+    cmd = [sys.executable, "-m", "pip", "install", "-r", str(req_file)]
+    proc = subprocess.run(cmd, capture_output=True, text=True)
+    if proc.returncode != 0:
+        combined = (proc.stderr or "") + "\n" + (proc.stdout or "")
+        if "externally-managed-environment" in combined:
+            print("[Deps] PEP 668 system Python detected — retrying with --break-system-packages...", flush=True)
+            subprocess.check_call(cmd + ["--break-system-packages"])
+        else:
+            if proc.stdout:
+                print(proc.stdout, flush=True)
+            if proc.stderr:
+                print(proc.stderr, file=sys.stderr, flush=True)
+            raise subprocess.CalledProcessError(proc.returncode, cmd)
+    else:
+        if proc.stdout:
+            print(proc.stdout, flush=True)
     marker.write_text(req_hash, encoding="utf-8")
     print("[Deps] Dependencies installed.", flush=True)
